@@ -1,8 +1,9 @@
 import 'server-only';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import { buildSystemInstruction } from './ai-context';
 
-export const MODEL_ID = 'gemini-3.5-flash-lite';
+export const MODEL_ID = 'gemini-helium';
+export const THINKING_LEVEL = ThinkingLevel.MINIMAL;
 
 export interface ChatTurn {
   role: 'user' | 'model';
@@ -39,6 +40,9 @@ export async function* streamChat(
     model: MODEL_ID,
     config: {
       systemInstruction: buildSystemInstruction(),
+      thinkingConfig: {
+        thinkingLevel: THINKING_LEVEL,
+      },
     },
     history: history.map((h) => ({
       role: h.role,
