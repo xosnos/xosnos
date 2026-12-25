@@ -140,16 +140,16 @@ The site should feel confident, energetic, and precise. Spacious editorial secti
 
 The palette combines high-contrast slate neutrals with one sky-blue brand color. [`src/app/globals.css`](../src/app/globals.css) defines the runtime values and maps them to Tailwind Cascading Style Sheets (CSS) utilities.
 
-| Role | Light theme | Dark theme | Usage |
-| --- | --- | --- | --- |
-| Background | `#FFFFFF` | `#0F172A` | Page canvas |
-| Foreground | `#0F172A` | `#F8FAFC` | Headings and primary text |
-| Card | `#F8FAFC` | `#1E293B` | Cards, popovers, and raised regions |
-| Primary | `#70CBFF` | `#70CBFF` | Actions, links, focus rings, and highlights |
-| Secondary | `#F1F5F9` | `#1E293B` | Supporting surfaces |
-| Muted foreground | `#64748B` | `#94A3B8` | Metadata and supporting copy |
-| Border | `#E2E8F0` | `#334155` | Controls, dividers, and boundaries |
-| Destructive | `#EF4444` | `#DC2626` | Errors and destructive states |
+| Role             | Light theme | Dark theme | Usage                                       |
+| ---------------- | ----------- | ---------- | ------------------------------------------- |
+| Background       | `#FFFFFF`   | `#0F172A`  | Page canvas                                 |
+| Foreground       | `#0F172A`   | `#F8FAFC`  | Headings and primary text                   |
+| Card             | `#F8FAFC`   | `#1E293B`  | Cards, popovers, and raised regions         |
+| Primary          | `#70CBFF`   | `#70CBFF`  | Actions, links, focus rings, and highlights |
+| Secondary        | `#F1F5F9`   | `#1E293B`  | Supporting surfaces                         |
+| Muted foreground | `#64748B`   | `#94A3B8`  | Metadata and supporting copy                |
+| Border           | `#E2E8F0`   | `#334155`  | Controls, dividers, and boundaries          |
+| Destructive      | `#EF4444`   | `#DC2626`  | Errors and destructive states               |
 
 Use `primary` selectively so actions and focus states remain identifiable. The theme follows the operating system by default, and the theme provider disables transitions during theme changes.
 
@@ -231,12 +231,12 @@ Follow these requirements when you change the interface:
 The site uses Tailwind CSS 4's default mobile-first minimum-width breakpoints. Current components primarily use `sm`, `md`, and `lg` variants.
 
 | Prefix | Minimum width |
-| --- | --- |
-| `sm` | `640px` |
-| `md` | `768px` |
-| `lg` | `1024px` |
-| `xl` | `1280px` |
-| `2xl` | `1536px` |
+| ------ | ------------- |
+| `sm`   | `640px`       |
+| `md`   | `768px`       |
+| `lg`   | `1024px`      |
+| `xl`   | `1280px`      |
+| `2xl`  | `1536px`      |
 
 ## Motion
 

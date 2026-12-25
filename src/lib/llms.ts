@@ -26,7 +26,7 @@ export const buildLlmsTxt = (): string => {
 
   const projects = listPublishedProjects()
     .map((p) => {
-      const href = p.demoUrl ?? p.repoUrl ?? `${SITE_URL}/#projects`;
+      const href = p.demoUrl ?? p.repoUrl ?? `${SITE_URL}/projects/${p.id}`;
       return `- [${p.title}](${href}): ${p.subtitle}`;
     })
     .join('\n');

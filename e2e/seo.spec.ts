@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { listPublishedProjects } from '../src/data/projects';
 
 test.use({ javaScriptEnabled: false });
 
@@ -64,13 +65,47 @@ test('homepage exposes canonical, sharing metadata, and Person data without Java
   await expect(page.locator('img')).toHaveJSProperty('naturalHeight', 630);
 });
 
-test('sitemap advertises only the canonical homepage', async ({ request }) => {
+test('project pages expose per-route title, description, and canonical without JavaScript', async ({
+  page,
+}) => {
+  await page.goto('/projects');
+  await expect(page).toHaveTitle('Projects | Steven Nguyen');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://www.xosnos.com/projects',
+  );
+
+  await page.goto('/projects/terraces');
+  await expect(page).toHaveTitle('Terraces | Steven Nguyen');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://www.xosnos.com/projects/terraces',
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    'content',
+    'https://www.xosnos.com/projects/terraces',
+  );
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    'content',
+    'Terraces | Steven Nguyen',
+  );
+});
+
+test('sitemap advertises the homepage, project index, and project pages', async ({
+  request,
+}) => {
   const response = await request.get('/sitemap.xml');
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('application/xml');
   const xml = await response.text();
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-  expect(urls).toEqual(['https://www.xosnos.com']);
+  expect(urls).toEqual([
+    'https://www.xosnos.com',
+    'https://www.xosnos.com/projects',
+    ...listPublishedProjects().map(
+      (project) => `https://www.xosnos.com/projects/${project.id}`,
+    ),
+  ]);
   expect(xml).not.toContain('<lastmod>');
 });
 

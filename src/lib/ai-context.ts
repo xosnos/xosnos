@@ -5,6 +5,7 @@ import { listPublishedExperiences } from '@/data/experience';
 import { heroContent } from '@/data/hero';
 import { listOverviewTags, listPublishedProjects } from '@/data/projects';
 import { domainKnowledge, featuredSkills, listSkillCategories } from '@/data/skills';
+import { SITE_URL } from '@/lib/metadata';
 
 const formatBio = () =>
   aboutContent.bio.map((p) => p.text.replace(/\*\*/g, '')).join(' ');
@@ -33,6 +34,7 @@ const formatProjects = () =>
       const links = [
         p.demoUrl ? `demo: ${p.demoUrl}` : null,
         p.repoUrl ? `repo: ${p.repoUrl}` : null,
+        p.caseStudy ? `case study: ${SITE_URL}/projects/${p.id}` : null,
       ]
         .filter(Boolean)
         .join(' | ');

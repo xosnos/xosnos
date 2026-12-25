@@ -197,7 +197,7 @@ export default function SpotifyPlayer() {
               fill
               sizes="80px"
               className="object-cover"
-              priority={false}
+              preload={false}
             />
             {isPlaying && (
               <div

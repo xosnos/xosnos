@@ -5,11 +5,11 @@
 ```javascript
 const xosnos = () => {
   return {
-    name: "Steven Nguyen",
-    pronouns: ["he", "him", "his"],
-    location: "San Francisco Bay Area",
-  }
-}
+    name: 'Steven Nguyen',
+    pronouns: ['he', 'him', 'his'],
+    location: 'San Francisco Bay Area',
+  };
+};
 ```
 
 🚀 Building [Terraces](https://www.terraces.ai/), an AI-native career agent.
@@ -26,14 +26,14 @@ const xosnos = () => {
 
 ## 🚀 Highlighted Projects
 
-| Project | Stack | What it does |
-| --- | --- | --- |
-| [Terraces](https://www.terraces.ai/) | TanStack Start, PostgreSQL, AI SDK | Career agent that captures roles, tailors application materials, scores them like an ATS, and syncs portfolio and analytics. |
-| [Architype](https://architype.xosnos.com) | Next.js, React Flow, Supabase | Collaborative architecture canvas where AI agents create or revise designs and you can download technical specs. |
-| [UNAVSA Mail Merge](https://github.com/xosnos/mail-merge) | Google Apps Script, Gmail API, Google Sheets | Google Workspace add-on that sends personalized Gmail campaigns from Sheets and tracks engagement. |
-| [UVSA-Midwest App](https://app.uvsamidwest.org) | React Native, Expo, Firebase | Cross-platform app for 31 universities, with event registration and live coordination. |
-| [Almond Travel](https://almond-travel.xosnos.com/) | React, Next.js, Firebase | Bundles flights, hotels, and attractions for U.S. tourists and immigrants. |
-| [jammming](https://jammming.xosnos.com/) | React, Spotify API | Playlist builder that sends your playlist straight to Spotify. |
+| Project                                                   | Stack                                        | What it does                                                                                                                 |
+| --------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [Terraces](https://www.terraces.ai/)                      | TanStack Start, PostgreSQL, AI SDK           | Career agent that captures roles, tailors application materials, scores them like an ATS, and syncs portfolio and analytics. |
+| [Architype](https://architype.xosnos.com)                 | Next.js, React Flow, Supabase                | Collaborative architecture canvas where AI agents create or revise designs and you can download technical specs.             |
+| [UNAVSA Mail Merge](https://github.com/xosnos/mail-merge) | Google Apps Script, Gmail API, Google Sheets | Google Workspace add-on that sends personalized Gmail campaigns from Sheets and tracks engagement.                           |
+| [UVSA-Midwest App](https://app.uvsamidwest.org)           | React Native, Expo, Firebase                 | Cross-platform app for 31 universities, with event registration and live coordination.                                       |
+| [Almond Travel](https://almond-travel.xosnos.com/)        | React, Next.js, Firebase                     | Bundles flights, hotels, and attractions for U.S. tourists and immigrants.                                                   |
+| [jammming](https://jammming.xosnos.com/)                  | React, Spotify API                           | Playlist builder that sends your playlist straight to Spotify.                                                               |
 
 ---
 

@@ -30,7 +30,7 @@ const Hero = () => {
                 height={180}
                 className="relative z-10 h-28 w-28 rounded-full border-4 border-background bg-background shadow-2xl sm:h-32 sm:w-32 md:h-[180px] md:w-[180px] [@media(max-height:600px)]:h-24 [@media(max-height:600px)]:w-24"
                 sizes="(max-width: 640px) 112px, (max-width: 768px) 128px, 180px"
-                priority
+                preload
               />
             </div>
             <div className="absolute -bottom-2 -right-2 bg-background border border-border p-2 rounded-xl shadow-lg">

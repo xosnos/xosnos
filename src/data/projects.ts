@@ -1,3 +1,24 @@
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface ProjectCaseStudySection {
+  heading: string;
+  /** One or more paragraphs separated by blank lines. */
+  body: string;
+}
+
+export interface ProjectCaseStudy {
+  /** The challenge the project set out to solve. */
+  problem: string;
+  /** Long-form sections between problem and outcome, e.g. architecture and tradeoffs. */
+  sections: ProjectCaseStudySection[];
+  /** The result and what happened after shipping. */
+  outcome: string;
+  metrics?: ProjectMetric[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
@@ -9,6 +30,24 @@ export interface ProjectItem {
   published?: boolean;
   coverTags: string[];
   tags: string[];
+  caseStudy?: ProjectCaseStudy;
+}
+
+/** Card and dialog fields for the homepage, without the long-form case study. */
+export interface ProjectSummary
+  extends Pick<
+    ProjectItem,
+    | 'id'
+    | 'title'
+    | 'image'
+    | 'subtitle'
+    | 'description'
+    | 'demoUrl'
+    | 'repoUrl'
+    | 'coverTags'
+  > {
+  overviewTags: string[];
+  hasCaseStudy: boolean;
 }
 
 export function listOverviewTags(item: ProjectItem): string[] {
@@ -101,6 +140,25 @@ const projectItems: ProjectItem[] = [
 
 export function listPublishedProjects(): ProjectItem[] {
   return projectItems.filter((item) => item.published);
+}
+
+/**
+ * Call from server components and pass the result to client components. Importing
+ * this module from a client component would ship every case study to the browser.
+ */
+export function listProjectSummaries(): ProjectSummary[] {
+  return listPublishedProjects().map((item) => ({
+    id: item.id,
+    title: item.title,
+    image: item.image,
+    subtitle: item.subtitle,
+    description: item.description,
+    demoUrl: item.demoUrl,
+    repoUrl: item.repoUrl,
+    coverTags: item.coverTags,
+    overviewTags: listOverviewTags(item),
+    hasCaseStudy: Boolean(item.caseStudy),
+  }));
 }
 
 export { projectItems };
