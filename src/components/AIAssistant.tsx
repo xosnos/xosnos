@@ -7,6 +7,7 @@ import { aiAssistantContent } from '@/data/ai-assistant';
 import { useDialog } from '@/hooks/useDialog';
 
 interface ChatMessage {
+  id: number;
   role: 'user' | 'model';
   text: string;
   timestamp: number;
@@ -21,10 +22,13 @@ function messageTimestamp(): number {
   return Date.now();
 }
 
+const GREETING_ID = 0;
+
 const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     {
+      id: GREETING_ID,
       role: 'model',
       text: aiAssistantContent.greeting,
       timestamp: messageTimestamp(),
@@ -40,6 +44,7 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const lastMessageIdRef = useRef(GREETING_ID);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -87,12 +92,29 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
+    // A superseded request keeps settling after the next one starts, so it may only
+    // touch its own reply, never the shared thinking and error state.
+    const isCurrent = () => abortRef.current === controller;
+    const userId = ++lastMessageIdRef.current;
+    const replyId = ++lastMessageIdRef.current;
 
     setError(null);
     const historySnapshot: ChatMessage[] = [
       ...messages,
-      { role: 'user', text: trimmed, timestamp: messageTimestamp(), status: 'done' },
-      { role: 'model', text: '', timestamp: messageTimestamp(), status: 'streaming' },
+      {
+        id: userId,
+        role: 'user',
+        text: trimmed,
+        timestamp: messageTimestamp(),
+        status: 'done',
+      },
+      {
+        id: replyId,
+        role: 'model',
+        text: '',
+        timestamp: messageTimestamp(),
+        status: 'streaming',
+      },
     ];
     setMessages(historySnapshot);
     setInputValue('');
@@ -113,13 +135,15 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
       });
     } catch (err) {
       if ((err as Error).name === 'AbortError') {
-        markLastModelStatus('aborted');
-        setIsThinking(false);
+        markReplyStatus(replyId, 'aborted');
+        if (isCurrent()) setIsThinking(false);
         return;
       }
-      setError(aiAssistantContent.errors.generic);
-      removeEmptyTrailingModel();
-      setIsThinking(false);
+      removeEmptyReply(replyId);
+      if (isCurrent()) {
+        setError(aiAssistantContent.errors.generic);
+        setIsThinking(false);
+      }
       return;
     }
 
@@ -127,9 +151,11 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
       let errMsg = aiAssistantContent.errors.generic;
       if (res.status === 429) errMsg = aiAssistantContent.errors.rateLimit;
       else if (res.status === 503) errMsg = aiAssistantContent.errors.notConfigured;
-      setError(errMsg);
-      removeEmptyTrailingModel();
-      setIsThinking(false);
+      removeEmptyReply(replyId);
+      if (isCurrent()) {
+        setError(errMsg);
+        setIsThinking(false);
+      }
       return;
     }
 
@@ -143,55 +169,36 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
         if (done) break;
         const chunk = decoder.decode(value, { stream: true });
         if (firstChunk) {
-          setIsThinking(false);
+          if (isCurrent()) setIsThinking(false);
           firstChunk = false;
         }
-        appendToLastModel(chunk);
+        appendToReply(replyId, chunk);
       }
-      markLastModelStatus('done');
+      markReplyStatus(replyId, 'done');
     } catch (err) {
       if ((err as Error).name === 'AbortError') {
-        markLastModelStatus('aborted');
+        markReplyStatus(replyId, 'aborted');
       } else {
-        markLastModelStatus('error');
-        setError(aiAssistantContent.errors.generic);
+        markReplyStatus(replyId, 'error');
+        if (isCurrent()) setError(aiAssistantContent.errors.generic);
       }
     } finally {
-      setIsThinking(false);
+      if (isCurrent()) setIsThinking(false);
     }
   };
 
-  const appendToLastModel = (chunk: string) => {
-    setMessages((prev) => {
-      if (prev.length === 0) return prev;
-      const next = [...prev];
-      const last = next[next.length - 1];
-      if (last.role !== 'model') return prev;
-      next[next.length - 1] = { ...last, text: last.text + chunk };
-      return next;
-    });
+  const appendToReply = (id: number, chunk: string) => {
+    setMessages((prev) =>
+      prev.map((msg) => (msg.id === id ? { ...msg, text: msg.text + chunk } : msg)),
+    );
   };
 
-  const markLastModelStatus = (status: ChatMessage['status']) => {
-    setMessages((prev) => {
-      if (prev.length === 0) return prev;
-      const next = [...prev];
-      const last = next[next.length - 1];
-      if (last.role !== 'model') return prev;
-      next[next.length - 1] = { ...last, status };
-      return next;
-    });
+  const markReplyStatus = (id: number, status: ChatMessage['status']) => {
+    setMessages((prev) => prev.map((msg) => (msg.id === id ? { ...msg, status } : msg)));
   };
 
-  const removeEmptyTrailingModel = () => {
-    setMessages((prev) => {
-      if (prev.length === 0) return prev;
-      const last = prev[prev.length - 1];
-      if (last.role === 'model' && last.text.length === 0) {
-        return prev.slice(0, -1);
-      }
-      return prev;
-    });
+  const removeEmptyReply = (id: number) => {
+    setMessages((prev) => prev.filter((msg) => msg.id !== id || msg.text.length > 0));
   };
 
   const handleSend = () => sendMessage(inputValue);
@@ -261,9 +268,10 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
                 const isUser = msg.role === 'user';
                 const isLast = idx === messages.length - 1;
                 const isStreaming = msg.status === 'streaming' && isLast;
+                const isAwaitingReply = isStreaming && msg.text.length === 0;
                 return (
                   <div
-                    key={`${msg.timestamp}-${idx}`}
+                    key={msg.id}
                     className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
@@ -273,36 +281,35 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
                           : 'bg-card text-card-foreground border border-border rounded-bl-md'
                       }`}
                     >
-                      {msg.text}
-                      {isStreaming && msg.text.length > 0 && (
-                        <span
-                          aria-hidden="true"
-                          className="inline-block w-[2px] h-4 align-middle ml-0.5 bg-current animate-pulse motion-reduce:animate-none"
-                        />
-                      )}
-                      {msg.status === 'aborted' && (
-                        <span className="block mt-1 text-xs text-muted-foreground italic">
-                          {aiAssistantContent.errors.aborted}
+                      {isAwaitingReply ? (
+                        <span role="status">
+                          <span className="sr-only">Assistant is thinking…</span>
+                          <span className="flex gap-1 items-center" aria-hidden="true">
+                            <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-bounce motion-reduce:animate-none [animation-delay:0ms]" />
+                            <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-bounce motion-reduce:animate-none [animation-delay:120ms]" />
+                            <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-bounce motion-reduce:animate-none [animation-delay:240ms]" />
+                          </span>
                         </span>
+                      ) : (
+                        <>
+                          {msg.text}
+                          {isStreaming && msg.text.length > 0 && (
+                            <span
+                              aria-hidden="true"
+                              className="inline-block w-[2px] h-4 align-middle ml-0.5 bg-current animate-pulse motion-reduce:animate-none"
+                            />
+                          )}
+                          {msg.status === 'aborted' && (
+                            <span className="block mt-1 text-xs text-muted-foreground italic">
+                              {aiAssistantContent.errors.aborted}
+                            </span>
+                          )}
+                        </>
                       )}
                     </div>
                   </div>
                 );
               })}
-
-              {isThinking && (
-                <div className="flex justify-start" role="status">
-                  <span className="sr-only">Assistant is thinking…</span>
-                  <div
-                    className="bg-card border border-border px-4 py-3 rounded-2xl rounded-bl-md flex gap-1 items-center"
-                    aria-hidden="true"
-                  >
-                    <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-bounce motion-reduce:animate-none [animation-delay:0ms]" />
-                    <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-bounce motion-reduce:animate-none [animation-delay:120ms]" />
-                    <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-bounce motion-reduce:animate-none [animation-delay:240ms]" />
-                  </div>
-                </div>
-              )}
 
               {showStarterPrompts && (
                 <div className="pt-2 space-y-2">
