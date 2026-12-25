@@ -14,7 +14,7 @@ Personal brand repo for Steven Nguyen (xosnos): a Next.js 16 App Router portfoli
 
 ## Architecture
 
-- `src/app/` — layout, single homepage (`page.tsx` composes Hero → Projects → Experience → Skills → Education → About), and API routes under `src/app/api/`: `chat` (Gemini streaming), `mcp` (read-only MCP server from `src/lib/mcp/tools.ts`), `resume`, `music/now-playing`, `spotify` OAuth (local-only)
+- `src/app/` — layout, homepage (`page.tsx` composes Hero → Projects → Experience → Skills → Education → About), project index and detail pages (`projects/`, `projects/[slug]/`; case studies in `src/data/case-studies/`), and API routes under `src/app/api/`: `chat` (Gemini streaming), `mcp` (read-only MCP server from `src/lib/mcp/tools.ts`), `resume`, `music/now-playing`, `spotify` OAuth (local-only)
 - `src/components/` — section components; interactive ones are client islands; overlays (modals, resume gate, AI assistant) use `src/hooks/useDialog.ts`
 - `src/lib/` — AI context assembly, rate limiting, request guards, tokens, Gemini, Spotify, Apple Music; `src/data/` — typed content; `e2e/` — Playwright specs; `scripts/` — README sync
 

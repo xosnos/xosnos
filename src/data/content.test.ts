@@ -4,7 +4,12 @@ import { join } from 'node:path';
 import { parseYearMonth, yearMonthSortValue } from '@/lib/dates';
 import { educationItems, listEducationItems } from './education';
 import { listPublishedExperiences } from './experience';
-import { listOverviewTags, listPublishedProjects, projectItems } from './projects';
+import {
+  listOverviewTags,
+  listProjectSummaries,
+  listPublishedProjects,
+  projectItems,
+} from './projects';
 import { featuredSkills, listSkillCategories, localBadgeSrc } from './skills';
 
 const publicFileExists = (path: string) =>
@@ -35,12 +40,39 @@ describe('projects', () => {
     expect(listOverviewTags(item)).toEqual(['Next.js', 'PostgreSQL', 'TypeScript']);
   });
 
+  test('listProjectSummaries flags case studies without including their text', () => {
+    const published = listPublishedProjects();
+    const summaries = listProjectSummaries();
+    expect(summaries.map((item) => item.id)).toEqual(published.map((item) => item.id));
+    for (const [index, summary] of summaries.entries()) {
+      expect(summary).not.toHaveProperty('caseStudy');
+      expect(summary.hasCaseStudy).toBe(Boolean(published[index].caseStudy));
+    }
+  });
+
   test('published projects link to images in public/ and use https URLs', () => {
     for (const item of listPublishedProjects()) {
       expect(publicFileExists(item.image), `${item.id} image ${item.image}`).toBe(true);
       for (const url of [item.demoUrl, item.repoUrl].filter(Boolean)) {
         expect(url, `${item.id} link`).toStartWith('https://');
       }
+    }
+  });
+
+  test('case studies are complete when present', () => {
+    for (const item of listPublishedProjects()) {
+      if (!item.caseStudy) continue;
+      const { problem, sections, outcome } = item.caseStudy;
+      expect(problem.trim().length, `${item.id} problem`).toBeGreaterThan(0);
+      expect(sections.length, `${item.id} sections`).toBeGreaterThan(0);
+      for (const section of sections) {
+        expect(
+          section.heading.trim().length,
+          `${item.id} section heading`,
+        ).toBeGreaterThan(0);
+        expect(section.body.trim().length, `${item.id} section body`).toBeGreaterThan(0);
+      }
+      expect(outcome.trim().length, `${item.id} outcome`).toBeGreaterThan(0);
     }
   });
 });

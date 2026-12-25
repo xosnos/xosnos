@@ -21,6 +21,7 @@ The website combines typed portfolio content with optional server integrations:
 
 - **Artificial intelligence (AI) assistant**: floating Google Gemini chat that streams answers about Steven's experience, projects, and skills through `/api/chat`
 - **Projects and education**: cards with interactive detail modals
+- **Project pages**: a `/projects` index and a page per published project, with room for an optional case study
 - **Experience**: work, volunteer, and project history with publication filtering, sorted newest first
 - **Skills**: primary-stack chips and domain chips at the top of the section, plus the full badge list sourced from [`src/data/skills.ts`](../src/data/skills.ts) and synced to the GitHub profile README
 - **Resume gate**: expiring, token-based download links sent through Resend, with the PDF stored in Google Drive and access logged to Google Sheets
@@ -53,12 +54,12 @@ No environment file is required to browse the portfolio or run the tests. To ena
 
 Use the environment template for variable names and these requirements for service setup:
 
-| Integration | Requirements | Behavior without configuration |
-| --- | --- | --- |
-| AI assistant | `GEMINI_API_KEY` | The widget renders; valid chat requests return 503 |
-| Resume email | `RESEND_API_KEY`, `RESUME_TOKEN_SECRET`, and a verified Resend sender for `steven@xosnos.com` | Valid submissions cannot send a download link |
-| Resume download | The same token secret plus all four Google variables in `.env.example` | A signed link alone cannot deliver the PDF |
-| Music API | Both Apple Music tokens, or all three Spotify credentials | `/api/music/now-playing` returns 503; the player remains unmounted |
+| Integration     | Requirements                                                                                  | Behavior without configuration                                     |
+| --------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| AI assistant    | `GEMINI_API_KEY`                                                                              | The widget renders; valid chat requests return 503                 |
+| Resume email    | `RESEND_API_KEY`, `RESUME_TOKEN_SECRET`, and a verified Resend sender for `steven@xosnos.com` | Valid submissions cannot send a download link                      |
+| Resume download | The same token secret plus all four Google variables in `.env.example`                        | A signed link alone cannot deliver the PDF                         |
+| Music API       | Both Apple Music tokens, or all three Spotify credentials                                     | `/api/music/now-playing` returns 503; the player remains unmounted |
 
 For resume downloads, enable the Google Drive and Sheets APIs for the service account's project. Share the resume PDF with the service account as a viewer and the logging spreadsheet as an editor. Create a sheet tab named `Downloads`; the route appends email, name, timestamp, and the original request IP to columns A–D. Both the Drive fetch and Sheets append must succeed before the route returns the PDF.
 

@@ -20,6 +20,18 @@ describe('mcp tools', () => {
     }
   });
 
+  test('list_projects links a case study only for projects that have one', () => {
+    const listed = JSON.parse(text(listProjects())) as {
+      id: string;
+      caseStudyUrl?: string;
+    }[];
+    for (const project of listPublishedProjects()) {
+      const url = listed.find((item) => item.id === project.id)?.caseStudyUrl;
+      if (project.caseStudy) expect(url).toEndWith(`/projects/${project.id}`);
+      else expect(url, project.id).toBeUndefined();
+    }
+  });
+
   test('get_project never returns an unpublished project', () => {
     for (const p of projectItems.filter((item) => item.published === false)) {
       expect(getProject(p.id).isError).toBe(true);

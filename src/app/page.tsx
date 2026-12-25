@@ -9,6 +9,7 @@ import Projects from '@/components/Projects';
 import Skills from '@/components/Skills';
 import { footerContent } from '@/data/footer';
 import { heroContent } from '@/data/hero';
+import { listProjectSummaries } from '@/data/projects';
 import { SITE_URL } from '@/lib/metadata';
 
 const homepageUrl = SITE_URL;
@@ -72,7 +73,7 @@ export default function Home() {
       <Navigation />
       <main id="main-content" className="pt-[var(--nav-height)] lg:pt-0">
         <Hero />
-        <Projects />
+        <Projects projects={listProjectSummaries()} />
         <Experience />
         <Skills />
         <Education />

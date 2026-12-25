@@ -43,14 +43,17 @@ export const getProfile = (): ToolResult =>
 
 export const listProjects = (): ToolResult =>
   json(
-    listPublishedProjects().map(({ id, title, subtitle, demoUrl, repoUrl, tags }) => ({
-      id,
-      title,
-      subtitle,
-      demoUrl,
-      repoUrl,
-      tags,
-    })),
+    listPublishedProjects().map(
+      ({ id, title, subtitle, demoUrl, repoUrl, tags, caseStudy }) => ({
+        id,
+        title,
+        subtitle,
+        demoUrl,
+        repoUrl,
+        caseStudyUrl: caseStudy ? `${SITE_URL}/projects/${id}` : undefined,
+        tags,
+      }),
+    ),
   );
 
 export const getProject = (id: string): ToolResult => {

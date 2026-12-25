@@ -1,31 +1,33 @@
 'use client';
 
-import { Code, ExternalLink, X } from 'lucide-react';
+import { ArrowRight, Code, ExternalLink, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCallback, useId, useRef, useState } from 'react';
 import BrandIcon from '@/components/BrandIcon';
 import { brandIcons } from '@/components/brandIcons';
 import { MediaCard } from '@/components/MediaCard';
-import {
-  listOverviewTags,
-  listPublishedProjects,
-  type ProjectItem,
-} from '@/data/projects';
+import type { ProjectSummary } from '@/data/projects';
 import { useDialog } from '@/hooks/useDialog';
 import { fadeInUp, staggerContainer, viewportOnce } from '@/lib/animations';
 
-const projectItems = listPublishedProjects();
+interface ProjectsProps {
+  projects: ProjectSummary[];
+}
 
-const Projects = () => {
-  const [selectedItem, setSelectedItem] = useState<ProjectItem | null>(null);
+const modalButtonClasses =
+  'px-8 py-4 rounded-full font-montserrat font-bold uppercase text-sm tracking-widest transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none';
+
+const Projects = ({ projects }: ProjectsProps) => {
+  const [selectedItem, setSelectedItem] = useState<ProjectSummary | null>(null);
   const reduceMotion = useReducedMotion();
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
 
   const closeModal = useCallback(() => setSelectedItem(null), []);
   useDialog(selectedItem !== null, closeModal, dialogRef);
-  const overviewTags = selectedItem ? listOverviewTags(selectedItem) : [];
+  const overviewTags = selectedItem?.overviewTags ?? [];
 
   return (
     <section
@@ -51,10 +53,19 @@ const Projects = () => {
               Portfolio Highlights
             </h2>
           </div>
-          <p className="text-muted-foreground text-lg max-w-md leading-relaxed text-pretty">
-            Apps and tools I&apos;ve built over the years, from a simple Spotify playlist
-            builder to an AI career agent.
-          </p>
+          <div className="max-w-md space-y-4">
+            <p className="text-muted-foreground text-lg leading-relaxed text-pretty">
+              Apps and tools I&apos;ve built over the years, from a simple Spotify
+              playlist builder to an AI career agent.
+            </p>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 text-sm font-montserrat font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+            >
+              View all projects
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
         </motion.div>
 
         <motion.div
@@ -64,7 +75,7 @@ const Projects = () => {
           viewport={viewportOnce}
           className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8 lg:gap-12"
         >
-          {projectItems.map((item) => (
+          {projects.map((item) => (
             <motion.div key={item.id} variants={fadeInUp}>
               <MediaCard
                 image={item.image}
@@ -150,12 +161,22 @@ const Projects = () => {
                     ) : null}
 
                     <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                      {selectedItem.hasCaseStudy && (
+                        <Link
+                          href={`/projects/${selectedItem.id}`}
+                          onClick={closeModal}
+                          className={`${modalButtonClasses} bg-muted text-foreground hover:bg-border`}
+                        >
+                          Read the case study
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                      )}
                       {selectedItem.demoUrl && (
                         <a
                           href={selectedItem.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-8 py-4 rounded-full font-montserrat font-bold uppercase text-sm tracking-widest bg-accent text-accent-foreground hover:brightness-110 shadow-lg shadow-accent/20 transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          className={`${modalButtonClasses} bg-accent text-accent-foreground hover:brightness-110 shadow-lg shadow-accent/20`}
                         >
                           Launch App
                           <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -166,7 +187,7 @@ const Projects = () => {
                           href={selectedItem.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-8 py-4 rounded-full font-montserrat font-bold uppercase text-sm tracking-widest bg-muted text-foreground hover:bg-border transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                          className={`${modalButtonClasses} bg-muted text-foreground hover:bg-border`}
                         >
                           Source Code
                           <BrandIcon

@@ -14,3 +14,15 @@ test('primary nav follows the hiring order', async ({ page }) => {
   await nav.getByRole('link', { name: 'Projects' }).click();
   await expect(page.locator('#projects')).toBeInViewport();
 });
+
+for (const path of ['/projects', '/projects/terraces']) {
+  test(`"Back to top" scrolls ${path} back to the top`, async ({ page }) => {
+    await page.goto(path);
+    const backToTop = page.getByRole('link', { name: 'Back to top' });
+    await backToTop.scrollIntoViewIfNeeded();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    await backToTop.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+}

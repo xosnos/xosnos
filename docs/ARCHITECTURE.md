@@ -11,13 +11,25 @@ contentPlan:
 
 # Understand the portfolio architecture
 
-The website uses the Next.js App Router for a single-page portfolio and server-side application programming interface (API) routes. This reference identifies the main ownership boundaries and request handlers.
+The website uses the Next.js App Router for a portfolio homepage, project pages, and server-side application programming interface (API) routes. This reference identifies the main ownership boundaries and request handlers.
 
 ## Page composition
 
+The site has three page routes:
+
+| Route              | File                                                                      | Content                                                                         |
+| ------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `/`                | [`src/app/page.tsx`](../src/app/page.tsx)                                 | Homepage sections, listed below                                                 |
+| `/projects`        | [`src/app/projects/page.tsx`](../src/app/projects/page.tsx)               | A card for every published project                                              |
+| `/projects/[slug]` | [`src/app/projects/[slug]/page.tsx`](../src/app/projects/[slug]/page.tsx) | Overview, links, and tech stack, plus the case study for projects that have one |
+
+Project pages are statically generated from the published entries in [`src/data/projects.ts`](../src/data/projects.ts), and unknown or unpublished slugs return 404. Optional case-study text goes in `src/data/case-studies/`.
+
+### Homepage
+
 [`src/app/page.tsx`](../src/app/page.tsx) composes the section components. Each section owns its animation because the page has no motion wrapper.
 
-`Projects` and `Education` are client components that render Motion reveals and modals. `Experience` and `Hero` delegate interactive behavior to client islands. `Experience` wraps its cards in `ScrollReveal` and `ScrollRevealItem`. `Hero` renders `RotatingRoleTitle` and `HeroActions`. `Skills`, `About`, and `Footer` ship no client JavaScript.
+`Projects` and `Education` are client components that render Motion reveals and modals. The homepage passes `Projects` a list from `listProjectSummaries()`, which keeps case-study text out of the client bundle. `Experience` and `Hero` delegate interactive behavior to client islands. `Experience` wraps its cards in `ScrollReveal` and `ScrollRevealItem`. `Hero` renders `RotatingRoleTitle` and `HeroActions`. `Skills`, `About`, and `Footer` ship no client JavaScript.
 
 The homepage renders sections in this order:
 
@@ -34,17 +46,17 @@ The homepage renders sections in this order:
 
 The source tree separates routes, presentation, content, and shared application logic:
 
-| Path | Responsibility |
-| --- | --- |
-| `src/app/` | App Router entry points, layout, and API routes |
-| `src/components/` | UI section and widget components |
-| `src/data/` | Typed content separated from presentation |
-| `src/lib/` | Shared utilities for AI context assembly, animation variants, Apple Music, date sorting, Gemini, rate limiting, origin and client-IP guards, resume gate events, resume tokens, and Spotify |
-| `src/hooks/` | Reusable React hooks: `useDialog` and `useScrollThreshold` |
-| `public/` | Images, icons, and the web manifest |
-| `src/**/*.test.ts` | Bun unit tests, colocated with the code they cover |
-| `e2e/` | Playwright end-to-end tests |
-| `scripts/` | Repository maintenance scripts, including README skill synchronization |
+| Path               | Responsibility                                                                                                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/`         | App Router entry points, layout, and API routes                                                                                                                                             |
+| `src/components/`  | UI section and widget components                                                                                                                                                            |
+| `src/data/`        | Typed content separated from presentation                                                                                                                                                   |
+| `src/lib/`         | Shared utilities for AI context assembly, animation variants, Apple Music, date sorting, Gemini, rate limiting, origin and client-IP guards, resume gate events, resume tokens, and Spotify |
+| `src/hooks/`       | Reusable React hooks: `useDialog` and `useScrollThreshold`                                                                                                                                  |
+| `public/`          | Images, icons, and the web manifest                                                                                                                                                         |
+| `src/**/*.test.ts` | Bun unit tests, colocated with the code they cover                                                                                                                                          |
+| `e2e/`             | Playwright end-to-end tests                                                                                                                                                                 |
+| `scripts/`         | Repository maintenance scripts, including README skill synchronization                                                                                                                      |
 
 Typed files in `src/data/` own most visible copy. Components contain some presentation copy, so confirm which fields the component renders.
 
@@ -52,15 +64,15 @@ Typed files in `src/data/` own most visible copy. Components contain some presen
 
 All request handlers live under [`src/app/api/`](../src/app/api/):
 
-| Route | Method | Purpose |
-| --- | --- | --- |
-| `mcp` | POST | Public read-only MCP server (Streamable HTTP, stateless) exposing profile, project, experience, and skills tools plus a `profile://full` resource; clients send MCP requests using POST; GET and DELETE return 405 for stateless session operations; rate-limited to 30 requests/min per IP and exempt from the origin allowlist because MCP clients send no `Origin` |
-| `chat` | POST | Validates, rate-limits, and streams Google Gemini answers as plain text |
-| `music/now-playing` | GET | Returns an Apple Music recently played track or a Spotify short-term top track; no mounted component currently calls it |
-| `spotify/auth`, `spotify/callback` | GET | Local Spotify OAuth setup at `127.0.0.1:3000`; returns 404 in production |
-| `spotify/top-track` | GET | Returns the configured Spotify account's short-term top track |
-| `resume` | POST | Validates a request and emails a 24-hour signed download link through Resend |
-| `resume/download` | GET | Verifies the token, logs access to Google Sheets, and downloads the PDF from Google Drive |
+| Route                              | Method | Purpose                                                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mcp`                              | POST   | Public read-only MCP server (Streamable HTTP, stateless) exposing profile, project, experience, and skills tools plus a `profile://full` resource; clients send MCP requests using POST; GET and DELETE return 405 for stateless session operations; rate-limited to 30 requests/min per IP and exempt from the origin allowlist because MCP clients send no `Origin` |
+| `chat`                             | POST   | Validates, rate-limits, and streams Google Gemini answers as plain text                                                                                                                                                                                                                                                                                               |
+| `music/now-playing`                | GET    | Returns an Apple Music recently played track or a Spotify short-term top track; no mounted component currently calls it                                                                                                                                                                                                                                               |
+| `spotify/auth`, `spotify/callback` | GET    | Local Spotify OAuth setup at `127.0.0.1:3000`; returns 404 in production                                                                                                                                                                                                                                                                                              |
+| `spotify/top-track`                | GET    | Returns the configured Spotify account's short-term top track                                                                                                                                                                                                                                                                                                         |
+| `resume`                           | POST   | Validates a request and emails a 24-hour signed download link through Resend                                                                                                                                                                                                                                                                                          |
+| `resume/download`                  | GET    | Verifies the token, logs access to Google Sheets, and downloads the PDF from Google Drive                                                                                                                                                                                                                                                                             |
 
 For Spotify setup, register `http://127.0.0.1:3000/api/spotify/callback`, then visit `http://127.0.0.1:3000/api/spotify/auth` in development. Use `127.0.0.1`, not `localhost`, so the callback receives the OAuth state cookie. After authorization, open browser developer tools → Application/Storage → Cookies for `127.0.0.1` and copy the HttpOnly `spotify_refresh_token` cookie value to `SPOTIFY_REFRESH_TOKEN` in your untracked `.env.local`. The music routes do not use this cookie directly. Tokens are not printed to server logs.
 
