@@ -9,6 +9,7 @@ web
 ## Users
 
 A balanced dual audience:
+
 - Technical recruiters, engineering hiring managers, and talent partners evaluating Steven Nguyen for Forward Deployed Engineer (FDE) and Senior Full-Stack Software Engineer roles.
 - Engineering peers, founders, prospective collaborators, and users exploring his AI-native software projects (Terraces, Architype) and open-source tooling.
 
