@@ -239,7 +239,7 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
                 <div className="leading-tight">
                   <p
                     id={titleId}
-                    className="font-montserrat font-bold text-sm text-foreground"
+                    className="font-display font-bold text-sm text-foreground"
                   >
                     {aiAssistantContent.title}
                   </p>
@@ -285,9 +285,9 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
                         <span role="status">
                           <span className="sr-only">Assistant is thinking…</span>
                           <span className="flex gap-1 items-center" aria-hidden="true">
-                            <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-bounce motion-reduce:animate-none [animation-delay:0ms]" />
-                            <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-bounce motion-reduce:animate-none [animation-delay:120ms]" />
-                            <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-bounce motion-reduce:animate-none [animation-delay:240ms]" />
+                            <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-pulse motion-reduce:animate-none [animation-delay:0ms]" />
+                            <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-pulse motion-reduce:animate-none [animation-delay:150ms]" />
+                            <span className="w-1.5 h-1.5 bg-muted-foreground rounded-full animate-pulse motion-reduce:animate-none [animation-delay:300ms]" />
                           </span>
                         </span>
                       ) : (
@@ -313,7 +313,7 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
 
               {showStarterPrompts && (
                 <div className="pt-2 space-y-2">
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground/80 font-montserrat font-bold">
+                  <p className="text-xs uppercase tracking-widest text-muted-foreground/80 font-display font-bold">
                     Try asking
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -370,7 +370,7 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
                   <Send className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
-              <p className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground/60 text-center font-montserrat">
+              <p className="mt-2 text-xs tracking-wide text-muted-foreground/75 text-center font-sans">
                 {aiAssistantContent.poweredBy}
               </p>
             </div>
@@ -386,7 +386,7 @@ const AIAssistant = ({ onOpenChange }: AIAssistantProps) => {
         }
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-xl shadow-accent/30 transition-[transform,filter] duration-300 hover:scale-105 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg shadow-black/25 transition-[transform,filter,box-shadow] duration-200 ease-out hover:scale-105 hover:brightness-105 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
         {isOpen ? (
           <X className="w-6 h-6" aria-hidden="true" />

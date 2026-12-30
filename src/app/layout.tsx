@@ -1,25 +1,24 @@
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata, Viewport } from 'next';
-import { Lato, Montserrat } from 'next/font/google';
+import { Be_Vietnam_Pro, Source_Sans_3 } from 'next/font/google';
 import FloatingActions from '@/components/FloatingActions';
 import { ThemeProvider } from '@/components/theme-provider';
 import { SITE_URL } from '@/lib/metadata';
 import './globals.css';
 
-const montserrat = Montserrat({
+const beVietnamPro = Be_Vietnam_Pro({
   subsets: ['latin'],
-  weight: ['400', '700', '800'],
-  variable: '--font-montserrat',
+  weight: ['600', '700', '800'],
+  variable: '--font-be-vietnam-pro',
   display: 'swap',
   preload: true,
 });
 
-const lato = Lato({
+const sourceSans3 = Source_Sans_3({
   subsets: ['latin'],
-  weight: ['300', '400', '700'],
   style: ['normal', 'italic'],
-  variable: '--font-lato',
+  variable: '--font-source-sans-3',
   display: 'swap',
   preload: true,
 });
@@ -68,17 +67,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className="scroll-smooth"
+      className={`scroll-smooth ${beVietnamPro.variable} ${sourceSans3.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
         <link rel="preconnect" href="https://i.scdn.co" crossOrigin="anonymous" />
       </head>
-      <body className={`${montserrat.variable} ${lato.variable} font-lato antialiased`}>
+      <body className="font-sans antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-montserrat focus:font-bold focus:text-accent-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-display focus:font-bold focus:text-accent-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           Skip to content
         </a>

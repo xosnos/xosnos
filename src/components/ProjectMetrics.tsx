@@ -15,10 +15,10 @@ export function ProjectMetrics({ metrics }: ProjectMetricsProps) {
           key={metric.label}
           className="rounded-2xl border border-border bg-card px-5 py-6 text-center"
         >
-          <dt className="font-montserrat text-xs font-bold uppercase tracking-widest text-muted-foreground">
+          <dt className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
             {metric.label}
           </dt>
-          <dd className="mt-2 font-montserrat text-2xl font-extrabold tracking-tight text-foreground md:text-3xl">
+          <dd className="mt-2 font-display text-2xl font-extrabold tracking-tight text-foreground tabular-nums md:text-3xl">
             {metric.value}
           </dd>
         </div>

@@ -11,7 +11,7 @@ interface ResumeGateProps {
 }
 
 const inputFocusClass =
-  'w-full min-h-11 pl-10 pr-4 py-3 rounded-full bg-background border border-border text-foreground text-base sm:text-sm font-montserrat placeholder:text-muted-foreground/50 outline-none transition-[border-color,box-shadow] duration-200 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20';
+  'w-full min-h-11 pl-10 pr-4 py-3 rounded-full bg-background border border-border text-foreground text-base sm:text-sm font-sans placeholder:text-muted-foreground/60 outline-none transition-[border-color,box-shadow] duration-200 focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/20';
 
 export default function ResumeGate({ open, onClose }: ResumeGateProps) {
   const [email, setEmail] = useState('');
@@ -136,7 +136,7 @@ export default function ResumeGate({ open, onClose }: ResumeGateProps) {
                 <FileDown className="w-4 h-4 text-accent" aria-hidden="true" />
                 <span
                   id={titleId}
-                  className="text-xs font-montserrat font-extrabold uppercase tracking-widest text-muted-foreground sm:tracking-[0.2em]"
+                  className="text-xs font-display font-bold uppercase tracking-widest text-muted-foreground sm:tracking-[0.15em]"
                 >
                   Download Resume
                 </span>
@@ -160,7 +160,7 @@ export default function ResumeGate({ open, onClose }: ResumeGateProps) {
                   <Mail className="w-6 h-6 text-accent" aria-hidden="true" />
                 </div>
                 <div>
-                  <p className="font-montserrat font-bold text-sm text-foreground">
+                  <p className="font-display font-bold text-sm text-foreground">
                     Check your email!
                   </p>
                   <p className="text-xs text-muted-foreground mt-1">
@@ -221,7 +221,7 @@ export default function ResumeGate({ open, onClose }: ResumeGateProps) {
                     ref={errorRef}
                     tabIndex={-1}
                     role="alert"
-                    className="text-sm text-red-500 font-montserrat font-medium px-2 outline-none"
+                    className="text-sm text-destructive font-sans font-medium px-2 outline-none"
                   >
                     {error}
                   </p>
@@ -230,7 +230,7 @@ export default function ResumeGate({ open, onClose }: ResumeGateProps) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex w-full min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-montserrat font-extrabold uppercase tracking-widest text-accent-foreground shadow-lg shadow-accent/20 transition-[transform,filter,opacity] duration-300 hover:scale-105 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="inline-flex w-full min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-display font-bold uppercase tracking-widest text-accent-foreground shadow-sm transition-[transform,filter,opacity,box-shadow] duration-200 ease-out hover:scale-[1.02] hover:brightness-105 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
                   {loading ? (
                     <>
@@ -245,7 +245,7 @@ export default function ResumeGate({ open, onClose }: ResumeGateProps) {
                   )}
                 </button>
 
-                <p className="text-[10px] text-muted-foreground/50 text-center font-montserrat">
+                <p className="text-xs text-muted-foreground/75 text-center font-sans">
                   A download link will be sent to your email.
                 </p>
               </form>

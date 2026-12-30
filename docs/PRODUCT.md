@@ -54,9 +54,9 @@ Proven end-to-end builder spanning enterprise infrastructure and distributed sys
 - **Visual Commitments:**
   - Sky-blue brand accent (`#70CBFF`).
   - Slate neutral palettes (`#0F172A` / `#FFFFFF`).
-  - Montserrat for expressive, bold geometric headings.
-  - Lato for clear, highly readable body typography.
-  - High craft standards: subtle depth, soft glows, restrained purposeful motion.
+  - Be Vietnam Pro for expressive, bold geometric headings.
+  - Source Sans 3 for clear, highly readable body and UI typography.
+  - High craft standards: subtle depth, clean contrast, restrained purposeful motion.
 
 ## Evidence on Hand
 

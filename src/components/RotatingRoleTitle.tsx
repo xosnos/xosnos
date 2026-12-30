@@ -10,7 +10,7 @@ const PAUSE_AFTER_TYPE_MS = 2200;
 const REDUCED_MOTION_ROTATION_MS = 3200;
 
 const titleClassName =
-  'text-center font-mono text-sm text-muted-foreground tracking-normal normal-case pt-0.5 break-words md:text-left md:text-base';
+  'text-center font-mono text-sm text-foreground/85 tracking-normal normal-case pt-0.5 break-words md:text-left md:text-base';
 
 type TypingPhase = 'typing' | 'pausing' | 'deleting';
 
@@ -69,9 +69,9 @@ export function RotatingRoleTitle() {
   if (reduceMotion) {
     return (
       <p className={titleClassName} aria-live="polite" aria-atomic="true">
-        <span className="text-accent/70">&quot;</span>
+        <span className="text-accent-ink">&quot;</span>
         {heroContent.roles[roleIndex]}
-        <span className="text-accent/70">&quot;</span>
+        <span className="text-accent-ink">&quot;</span>
       </p>
     );
   }
@@ -82,9 +82,9 @@ export function RotatingRoleTitle() {
         className="inline-flex max-w-full flex-wrap items-center justify-center md:justify-start"
         aria-hidden="true"
       >
-        <span className="text-accent/70">&quot;</span>
+        <span className="text-accent-ink">&quot;</span>
         {displayText}
-        {isComplete ? <span className="text-accent/70">&quot;</span> : null}
+        {isComplete ? <span className="text-accent-ink">&quot;</span> : null}
         <span
           className="ml-px inline-block h-[1.05em] w-[0.55em] translate-y-px bg-accent motion-reduce:animate-none animate-pulse"
           aria-hidden="true"

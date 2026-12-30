@@ -23,14 +23,14 @@ export function HeroGreeting() {
   }, [reduceMotion]);
 
   return (
-    <p className="flex items-center justify-center gap-1.5 text-sm font-montserrat font-medium text-muted-foreground md:justify-start md:text-base">
+    <p className="flex items-center justify-center gap-1.5 text-sm font-sans font-medium text-muted-foreground md:justify-start md:text-base">
       {reduceMotion ? (
-        <Hand className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        <Hand className="h-4 w-4 shrink-0 text-accent-ink" aria-hidden="true" />
       ) : (
         <HandIcon
           ref={handRef}
           size={16}
-          className="shrink-0 text-accent"
+          className="shrink-0 text-accent-ink"
           aria-hidden="true"
         />
       )}

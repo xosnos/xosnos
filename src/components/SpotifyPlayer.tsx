@@ -154,7 +154,7 @@ export default function SpotifyPlayer() {
           <button
             type="button"
             onClick={fetchNowPlaying}
-            className="text-xs font-montserrat font-bold uppercase tracking-widest hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1"
+            className="text-xs font-display font-bold uppercase tracking-widest hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-1"
           >
             Retry
           </button>
@@ -171,7 +171,7 @@ export default function SpotifyPlayer() {
             className="h-4 w-4 text-accent animate-pulse motion-reduce:animate-none"
             aria-hidden="true"
           />
-          <span className="text-[10px] font-montserrat font-extrabold text-muted-foreground uppercase tracking-[0.2em]">
+          <span className="text-xs font-display font-bold text-muted-foreground uppercase tracking-[0.15em]">
             Listening on <span className="text-accent">{providerLabel}</span>
           </span>
         </div>
@@ -206,15 +206,15 @@ export default function SpotifyPlayer() {
               >
                 <div className="flex gap-1 items-end h-6">
                   <div
-                    className="w-1 bg-white animate-bounce motion-reduce:animate-none"
+                    className="w-1 h-4 bg-white animate-pulse motion-reduce:animate-none"
                     style={{ animationDuration: '0.6s' }}
                   />
                   <div
-                    className="w-1 bg-white animate-bounce motion-reduce:animate-none"
+                    className="w-1 h-6 bg-white animate-pulse motion-reduce:animate-none"
                     style={{ animationDuration: '0.8s' }}
                   />
                   <div
-                    className="w-1 bg-white animate-bounce motion-reduce:animate-none"
+                    className="w-1 h-3 bg-white animate-pulse motion-reduce:animate-none"
                     style={{ animationDuration: '0.7s' }}
                   />
                 </div>
@@ -224,14 +224,14 @@ export default function SpotifyPlayer() {
         )}
 
         <div className="flex-1 min-w-0 text-left">
-          <h3 className="font-montserrat font-bold text-foreground text-lg truncate group-hover:text-accent transition-colors leading-tight">
+          <h3 className="font-display font-bold text-foreground text-lg truncate group-hover:text-accent transition-colors leading-tight">
             {track.name}
           </h3>
           <p className="text-sm text-muted-foreground truncate font-medium">
             {track.artist}
           </p>
           {track.album && (
-            <p className="text-[10px] font-montserrat font-bold uppercase tracking-widest text-muted-foreground/50 truncate mt-1">
+            <p className="text-xs font-sans font-semibold uppercase tracking-wider text-muted-foreground/70 truncate mt-1">
               {track.album}
             </p>
           )}
@@ -241,7 +241,7 @@ export default function SpotifyPlayer() {
           <button
             type="button"
             onClick={togglePlayback}
-            className="shrink-0 bg-accent hover:scale-110 active:scale-95 text-accent-foreground rounded-full p-4 transition-all duration-300 shadow-lg shadow-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="shrink-0 bg-accent hover:scale-105 active:scale-95 text-accent-foreground rounded-full p-4 transition-all duration-200 ease-out shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             aria-label={isPlaying ? 'Pause' : 'Play preview'}
           >
             {isPlaying ? (
@@ -264,7 +264,7 @@ export default function SpotifyPlayer() {
             aria-label="Preview progress"
           >
             <div
-              className="bg-accent h-1 rounded-full transition-all duration-300 shadow-[0_0_8px_rgba(56,189,248,0.5)]"
+              className="bg-accent h-1 rounded-full transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>

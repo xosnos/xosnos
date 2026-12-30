@@ -1,6 +1,6 @@
 'use client';
 
-import { Award, BookOpen, GraduationCap, Users, X } from 'lucide-react';
+import { Award, BookOpen, Users, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
 import { useCallback, useId, useRef, useState } from 'react';
@@ -23,30 +23,23 @@ const Education = () => {
   return (
     <section
       id="education"
-      className="bg-background py-14 px-4 md:py-24 md:px-12 relative overflow-hidden"
+      className="bg-background py-16 px-4 md:py-24 md:px-12 relative overflow-hidden"
     >
-      <div className="absolute top-[20%] right-0 w-[40%] h-[40%] bg-accent/5 rounded-full blur-[80px] md:blur-[120px] pointer-events-none" />
-
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           variants={fadeInUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-16 md:gap-6"
+          className="relative flex flex-col md:flex-row md:items-end justify-between gap-4 border-t border-border/80 pt-6 mb-10 md:pt-8 md:mb-16 md:gap-6"
         >
-          <div className="space-y-3 md:space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent text-accent-foreground border border-accent text-xs font-montserrat font-extrabold uppercase tracking-widest shadow-[0_0_16px_-2px_rgba(112,203,255,0.45)]">
-              <GraduationCap
-                className="w-4 h-4 text-accent-foreground"
-                aria-hidden="true"
-              />
-              Education
-            </div>
-            <h2 className="text-4xl md:text-6xl font-montserrat font-extrabold tracking-tighter text-foreground text-balance">
-              Where I studied
-            </h2>
-          </div>
+          <span
+            aria-hidden="true"
+            className="absolute top-0 left-0 h-[3px] w-16 bg-accent"
+          />
+          <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-[-0.03em] text-foreground text-balance">
+            Where I <span className="text-accent-ink">studied</span>
+          </h2>
           <p className="text-muted-foreground text-lg max-w-md leading-relaxed text-pretty">
             I studied computer science and engineering, with a focus on human-centered
             design and software quality.
@@ -68,6 +61,7 @@ const Education = () => {
                 title={item.shortName}
                 subtitle={item.degree ?? item.name}
                 tags={[item.level]}
+                surface="card"
                 onClick={() => setSelectedItem(item)}
               />
             </motion.div>
@@ -117,12 +111,9 @@ const Education = () => {
                 <div className="flex flex-col items-start gap-8 md:flex-row md:gap-12">
                   <div className="md:w-3/5 space-y-12 min-w-0">
                     <div className="space-y-4">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-montserrat font-bold uppercase tracking-widest">
-                        Academic Details
-                      </div>
                       <h2
                         id={titleId}
-                        className="text-3xl font-montserrat font-extrabold tracking-tighter text-balance text-foreground md:text-5xl"
+                        className="text-3xl font-display font-extrabold tracking-[-0.03em] text-balance text-foreground md:text-5xl"
                       >
                         {selectedItem.name}
                       </h2>
@@ -137,7 +128,7 @@ const Education = () => {
                     <div className="space-y-10">
                       {selectedItem.courses && (
                         <div className="space-y-4">
-                          <h3 className="text-lg font-montserrat font-bold text-foreground flex items-center gap-2">
+                          <h3 className="text-lg font-display font-bold text-foreground flex items-center gap-2">
                             <BookOpen
                               className="w-5 h-5 text-accent"
                               aria-hidden="true"
@@ -159,7 +150,7 @@ const Education = () => {
 
                       {selectedItem.activities && (
                         <div className="space-y-4">
-                          <h3 className="text-lg font-montserrat font-bold text-foreground flex items-center gap-2">
+                          <h3 className="text-lg font-display font-bold text-foreground flex items-center gap-2">
                             <Users className="w-5 h-5 text-accent" aria-hidden="true" />
                             Activities
                           </h3>
@@ -178,7 +169,7 @@ const Education = () => {
 
                       {selectedItem.awards && (
                         <div className="space-y-4">
-                          <h3 className="text-lg font-montserrat font-bold text-foreground flex items-center gap-2">
+                          <h3 className="text-lg font-display font-bold text-foreground flex items-center gap-2">
                             <Award className="w-5 h-5 text-accent" aria-hidden="true" />
                             Awards
                           </h3>

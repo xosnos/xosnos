@@ -40,7 +40,7 @@ The homepage renders sections in this order:
 5. Education
 6. About
 
-`Navigation` appears before the main content, and `Footer` appears after it. [`src/app/layout.tsx`](../src/app/layout.tsx) owns the metadata and social cards, the Montserrat and Lato font loaders, the skip-to-content link, the theme provider, `FloatingActions` (the AI assistant plus the mobile scroll-to-top action), Vercel Analytics, and Speed Insights around every page. Interactive overlays (project and education modals, resume gate, and the AI assistant) use [`useDialog`](../src/hooks/useDialog.ts) for Escape handling, focus trapping, and body scroll lock.
+`Navigation` appears before the main content, and `Footer` appears after it. [`src/app/layout.tsx`](../src/app/layout.tsx) owns the metadata and social cards, the Be Vietnam Pro and Source Sans 3 font loaders, the skip-to-content link, the theme provider, `FloatingActions` (the AI assistant plus the mobile scroll-to-top action), Vercel Analytics, and Speed Insights around every page. Interactive overlays (project and education modals, resume gate, and the AI assistant) use [`useDialog`](../src/hooks/useDialog.ts) for Escape handling, focus trapping, and body scroll lock.
 
 ## Directories
 

@@ -96,7 +96,7 @@ const Navigation = () => {
           <div className="flex items-center justify-between h-16">
             <Link
               href="/"
-              className="text-foreground font-montserrat font-bold text-xl uppercase tracking-wider transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
+              className="text-foreground font-display font-bold text-xl uppercase tracking-wider transition-colors hover:text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
               onClick={() => isMenuOpen && setIsMenuOpen(false)}
             >
               <span translate="no">@xosnos</span>
@@ -111,9 +111,9 @@ const Navigation = () => {
                     <Link
                       key={item.section}
                       href={href}
-                      className={`font-montserrat font-bold uppercase text-sm tracking-wider py-2 px-4 rounded-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      className={`font-display font-semibold uppercase text-sm tracking-wider py-2 px-4 rounded-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         isActive
-                          ? 'text-accent'
+                          ? 'text-accent-ink'
                           : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
@@ -165,9 +165,9 @@ const Navigation = () => {
                       >
                         <Link
                           href={href}
-                          className={`block font-montserrat font-bold uppercase text-sm tracking-wider py-3 px-4 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                          className={`block font-display font-semibold uppercase text-sm tracking-wider py-3 px-4 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                             isActive
-                              ? 'text-accent bg-accent/10'
+                              ? 'text-accent-ink bg-accent/15'
                               : 'text-foreground hover:bg-muted'
                           }`}
                           onClick={() => setIsMenuOpen(false)}

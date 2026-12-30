@@ -6,10 +6,10 @@ import { heroContent } from '@/data/hero';
 import { openResumeGate } from '@/lib/resume-gate-events';
 
 const primaryClass =
-  'inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 sm:px-8 py-4 rounded-full bg-accent text-accent-foreground font-montserrat font-extrabold text-sm uppercase tracking-wider sm:tracking-widest whitespace-nowrap shadow-lg shadow-accent/20 hover:brightness-110 hover:scale-105 transition-[background-color,filter,transform,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 sm:px-9 py-4 rounded-full bg-accent text-accent-foreground font-display font-extrabold text-sm uppercase tracking-wider sm:tracking-widest whitespace-nowrap shadow-md hover:brightness-105 hover:shadow-lg hover:-translate-y-0.5 transition-[background-color,filter,transform,box-shadow] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 const secondaryClass =
-  'inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 sm:px-8 py-4 rounded-full bg-muted text-foreground font-montserrat font-extrabold text-sm uppercase tracking-wider sm:tracking-widest whitespace-nowrap border border-border hover:border-accent/40 hover:bg-accent/10 hover:scale-105 transition-[background-color,border-color,transform,filter] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
+  'inline-flex w-full sm:w-auto items-center justify-center gap-2 px-7 sm:px-9 py-4 rounded-full bg-background/80 text-foreground font-display font-bold text-sm uppercase tracking-wider sm:tracking-widest whitespace-nowrap border-2 border-border hover:border-accent-ink hover:text-accent-ink hover:-translate-y-0.5 transition-[background-color,border-color,color,transform] duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 
 export default function HeroActions() {
   return (
@@ -31,7 +31,7 @@ export default function HeroActions() {
       </div>
       <a
         href={heroContent.exploreHref}
-        className="inline-flex items-center gap-2 text-sm font-montserrat font-bold uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md [@media(max-height:600px)]:hidden"
+        className="inline-flex items-center gap-2 text-sm font-display font-bold uppercase tracking-widest text-muted-foreground hover:text-accent-ink transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md [@media(max-height:600px)]:hidden"
       >
         {heroContent.exploreLabel}
         <ArrowDown

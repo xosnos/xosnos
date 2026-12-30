@@ -11,7 +11,7 @@ export function ProjectTechStack({ project }: ProjectTechStackProps) {
 
   return (
     <div className="space-y-4">
-      <h2 className="font-montserrat text-xs font-bold uppercase tracking-widest text-muted-foreground">
+      <h2 className="font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">
         Tech stack
       </h2>
       <ul className="flex flex-wrap gap-3">

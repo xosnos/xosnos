@@ -12,6 +12,10 @@ name: xosnos.com
 description: Design system for Steven Nguyen's portfolio and career presence.
 colors:
   primary: "#70CBFF"
+  accent-ink-light: "#0369A1"
+  accent-ink-dark: "#70CBFF"
+  surface-tint-light: "#F4FAFF"
+  surface-tint-dark: "#132238"
   background-light: "#FFFFFF"
   foreground-light: "#0F172A"
   card-light: "#F8FAFC"
@@ -28,35 +32,35 @@ colors:
   destructive-dark: "#DC2626"
 typography:
   headline-display:
-    fontFamily: Montserrat
+    fontFamily: Be Vietnam Pro
     fontSize: 6rem
     fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: -0.05em
+    lineHeight: 1.1
+    letterSpacing: -0.03em
   headline-lg:
-    fontFamily: Montserrat
+    fontFamily: Be Vietnam Pro
     fontSize: 3.75rem
     fontWeight: 800
     lineHeight: 1
-    letterSpacing: -0.05em
+    letterSpacing: -0.03em
   headline-md:
-    fontFamily: Montserrat
+    fontFamily: Be Vietnam Pro
     fontSize: 2.25rem
     fontWeight: 800
     lineHeight: 1.1
-    letterSpacing: -0.025em
+    letterSpacing: -0.02em
   body-lg:
-    fontFamily: Lato
+    fontFamily: Source Sans 3
     fontSize: 1.25rem
-    fontWeight: 300
+    fontWeight: 400
     lineHeight: 1.625
   body-md:
-    fontFamily: Lato
+    fontFamily: Source Sans 3
     fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.5
   label-sm:
-    fontFamily: Montserrat
+    fontFamily: Be Vietnam Pro
     fontSize: 0.75rem
     fontWeight: 700
     lineHeight: 1
@@ -134,7 +138,7 @@ This reference defines the visual intent and implemented tokens for [xosnos.com]
 
 xosnos.com presents Steven Nguyen's career as a polished technical portfolio. Recruiters, collaborators, and visitors should understand his role, specialties, and project impact without searching through the interface.
 
-The site should feel confident, energetic, and precise. Spacious editorial sections keep career content readable, while sky-blue accents, large geometric headings, soft glows, and restrained motion add personality. Content remains more prominent than decoration.
+The site should feel confident, energetic, and precise. Spacious editorial sections keep career content readable, while sky-blue accents, bold geometric headings, clean depth, and restrained motion add personality. Content remains more prominent than decoration.
 
 ## Colors
 
@@ -145,7 +149,9 @@ The palette combines high-contrast slate neutrals with one sky-blue brand color.
 | Background       | `#FFFFFF`   | `#0F172A`  | Page canvas                                 |
 | Foreground       | `#0F172A`   | `#F8FAFC`  | Headings and primary text                   |
 | Card             | `#F8FAFC`   | `#1E293B`  | Cards, popovers, and raised regions         |
-| Primary          | `#70CBFF`   | `#70CBFF`  | Actions, links, focus rings, and highlights |
+| Primary          | `#70CBFF`   | `#70CBFF`  | Filled actions, accent bars, focus rings    |
+| Accent ink       | `#0369A1`   | `#70CBFF`  | Colored heading accents, orgs, active links |
+| Surface tint     | `#F4FAFF`   | `#132238`  | Alternating sky-tinted section bands        |
 | Secondary        | `#F1F5F9`   | `#1E293B`  | Supporting surfaces                         |
 | Muted foreground | `#64748B`   | `#94A3B8`  | Metadata and supporting copy                |
 | Border           | `#E2E8F0`   | `#334155`  | Controls, dividers, and boundaries          |
@@ -155,12 +161,12 @@ Use `primary` selectively so actions and focus states remain identifiable. The t
 
 ## Typography
 
-Typography separates expressive headings from readable narrative copy. Next Font preloads both Google font families with `display: swap`.
+Typography separates expressive headings from readable narrative and UI copy. Next Font preloads both Google font families with `display: swap`.
 
-- **Headings**: Use Montserrat at weight `700` or `800`. Large headings use tight tracking and compact line height.
-- **Body copy**: Use Lato at weight `300` or `400`. Use `700` only when content hierarchy requires emphasis.
-- **Labels**: Use uppercase Montserrat with generous tracking for compact metadata, badges, and section markers.
-- **Italics**: Reserve italic Lato for quotations and supporting details.
+- **Headings**: Use Be Vietnam Pro (`font-display`) at weight `700` or `800`. Large headings use tight tracking (up to `-0.03em`), compact line height, solid foreground color, and `text-wrap: balance`.
+- **Body and UI copy**: Use Source Sans 3 (`font-sans`) at weight `400` (with `600` or `700` when hierarchy requires emphasis). Paragraphs apply `text-wrap: pretty` to prevent single-word last-line stragglers.
+- **Controls and section metadata**: Use Be Vietnam Pro (`600`/`700`) for navigation links, primary call-to-action controls, and compact uppercase section labels; keep chips, tags, inputs, and secondary metadata in Source Sans 3.
+- **Italics**: Reserve italic Source Sans 3 for quotations and supporting details.
 
 ## Layout
 
@@ -174,9 +180,9 @@ The site uses a fluid, mobile-first layout that becomes a centered fixed-max-wid
 
 ## Elevation and depth
 
-Borders, tonal surfaces, and soft shadows establish hierarchy. Cards start with a subtle border and shadow, then increase border contrast or shadow depth on hover without shifting surrounding layout.
+Borders, tonal surfaces, and neutral shadows establish hierarchy without colored glow halos. Cards start with a clean border or tinted surface, then increase border contrast or neutral shadow depth on hover without shifting surrounding layout.
 
-Use blurred sky-blue or blue shapes as low-opacity background atmosphere. Reserve strong shadows and backdrop blur for overlays, modal dialogs, floating controls, and featured media.
+Use blurred sky-blue or blue shapes sparingly as low-opacity background atmosphere. Reserve strong shadows and backdrop blur for overlays, modal dialogs, floating controls, and featured media.
 
 ## Shapes
 
@@ -197,7 +203,7 @@ Keep navigation visually quiet until interaction. Show hover and focus states th
 
 ### Section headings
 
-Pair a compact uppercase label with a large Montserrat heading. A short primary-colored rule may reinforce the section boundary.
+Anchor each section with a top hairline rule (`border-border/80`) and a short flush `bg-accent` datum bar (`3px × 64px`), followed by a two-tone Be Vietnam Pro heading combining `text-foreground` with `text-accent-ink` on the focal closing word or phrase. Alternate `bg-background` and `bg-surface-tint` across consecutive homepage bands so each section carries clear visual pacing without eyebrow or kicker pills.
 
 ### Cards
 
@@ -242,13 +248,13 @@ The site uses Tailwind CSS 4's default mobile-first minimum-width breakpoints. C
 
 Apply motion only to interactive islands: the hero role rotation, card reveals, dialogs, mobile navigation, artificial intelligence (AI) assistant, and mobile scroll-to-top action. `Skills`, `About`, and `Footer` are server components that ship no client JavaScript.
 
-Viewport reveals fire once, when 15% of an element enters the viewport. Most direct interactions finish within `300 ms`. Hero atmosphere uses static CSS blurs instead of repeating scale animations. Repeating effects include the hero title's 4-second `.title-banner-effect` gradient shift, the rotating role's pulsing cursor, and the assistant's status and loading indicators.
+Viewport reveals fire once, when 15% of an element enters the viewport. Most direct interactions finish within `300 ms`. Hero atmosphere uses static CSS blurs instead of repeating scale animations. Repeating effects are limited to the rotating role's pulsing cursor and the assistant's status and loading indicators.
 
 `Projects`, `Education`, `ResumeGate`, and `AIAssistant` call Motion’s `useReducedMotion` hook. `HeroGreeting`, `RotatingRoleTitle`, and `ScrollReveal` use the custom `usePrefersReducedMotion` hook. It reads the preference after mount so the first browser render matches the server output. These components provide a reduced-motion path when `prefers-reduced-motion: reduce` is set.
 
-`Navigation` and `FloatingActions` rely on the global reduced-motion rule in `globals.css`. The rule shortens animations and transitions, disables smooth scrolling, and replaces the hero title gradient with a solid color.
+`Navigation` and `FloatingActions` rely on the global reduced-motion rule in `globals.css`. The rule shortens animations and transitions and disables smooth scrolling.
 
-Every `animate-pulse` and `animate-bounce` utility includes `motion-reduce:animate-none`. The Spotify buffering spinner uses the same utility. The `Loader2` resume spinner relies on the global rule instead.
+Every `animate-pulse` utility includes `motion-reduce:animate-none`. The Spotify buffering spinner uses the same utility. The `Loader2` resume spinner relies on the global rule instead.
 
 Add the explicit utility to new repeating animations. Treat new motion as an accessibility change. Every repeating or entrance animation needs a reduced-motion path.
 

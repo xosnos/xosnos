@@ -1,5 +1,4 @@
 export const aboutContent = {
-  sectionLabel: 'About',
   sectionTitle: 'Behind the Code',
   bio: [
     {

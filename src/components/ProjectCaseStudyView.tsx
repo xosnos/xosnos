@@ -13,7 +13,7 @@ function CaseStudySection({
 }) {
   return (
     <section className="space-y-4">
-      <h2 className="font-montserrat text-xs font-bold uppercase tracking-widest text-muted-foreground">
+      <h2 className="font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">
         {label}
       </h2>
       {children}
@@ -50,7 +50,7 @@ export function ProjectCaseStudyView({ caseStudy }: ProjectCaseStudyViewProps) {
 
       {caseStudy.sections.map((section, index) => (
         <section key={index} className="space-y-4">
-          <h2 className="font-montserrat text-2xl font-extrabold tracking-tight text-foreground">
+          <h2 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-foreground">
             {section.heading}
           </h2>
           <Paragraphs body={section.body} />

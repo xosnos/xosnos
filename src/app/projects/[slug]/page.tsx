@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   const buttonClasses =
-    'px-8 py-4 rounded-full font-montserrat font-bold uppercase text-sm tracking-widest transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none';
+    'px-8 py-4 rounded-full font-display font-bold uppercase text-sm tracking-widest transition-all duration-200 ease-out flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none';
 
   return (
     <div id="page-top" className="min-h-screen">
@@ -80,7 +80,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <div className="max-w-3xl mx-auto relative z-10 space-y-10 md:space-y-12">
             <Link
               href="/projects"
-              className="inline-flex w-fit items-center gap-2 text-sm font-montserrat font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+              className="inline-flex w-fit items-center gap-2 text-sm font-display font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               All projects
@@ -99,7 +99,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 />
               </div>
               <div className="space-y-4">
-                <h1 className="text-4xl md:text-6xl font-montserrat font-extrabold tracking-tighter text-foreground text-balance">
+                <h1 className="text-4xl md:text-6xl font-display font-extrabold tracking-[-0.03em] text-foreground text-balance">
                   {project.title}
                 </h1>
                 <p className="text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
@@ -112,7 +112,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${buttonClasses} bg-accent text-accent-foreground hover:brightness-110 shadow-lg shadow-accent/20`}
+                    className={`${buttonClasses} bg-accent text-accent-foreground hover:brightness-105 shadow-sm hover:shadow-md`}
                   >
                     Launch App
                     <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -138,7 +138,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
             <div className="space-y-10 md:space-y-12">
               <section className="space-y-4">
-                <h2 className="font-montserrat text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                <h2 className="font-display text-xs font-bold uppercase tracking-widest text-muted-foreground">
                   Overview
                 </h2>
                 <p className="leading-relaxed text-pretty text-muted-foreground">

@@ -19,13 +19,13 @@ const Footer = () => {
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2">
               <span
-                className="text-xl font-montserrat font-extrabold tracking-tight text-foreground"
+                className="text-xl font-display font-extrabold tracking-tight text-foreground"
                 translate="no"
               >
                 Steven Nguyen
               </span>
               <span
-                className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-accent/10 border border-accent/20 text-accent"
+                className="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-accent/15 border border-accent/25 text-accent-ink"
                 translate="no"
               >
                 @{footerContent.brand}
@@ -38,14 +38,14 @@ const Footer = () => {
           </div>
 
           <div className="space-y-4">
-            <h5 className="text-xs font-montserrat font-bold uppercase tracking-widest text-foreground">
+            <h5 className="text-xs font-display font-bold uppercase tracking-widest text-foreground">
               {footerContent.builtWithLabel}
             </h5>
             <div className="flex flex-wrap gap-2">
               {footerContent.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2.5 py-1 rounded-md bg-card border border-border/60 text-xs font-montserrat font-medium text-foreground/90 shadow-sm"
+                  className="px-2.5 py-1 rounded-md bg-card border border-border/60 text-xs font-sans font-medium text-foreground/90 shadow-sm"
                   translate="no"
                 >
                   {tech}
@@ -56,7 +56,7 @@ const Footer = () => {
 
           <div className="space-y-4 md:text-right flex flex-col md:items-end justify-between">
             <div>
-              <h5 className="text-xs font-montserrat font-bold uppercase tracking-widest text-foreground mb-3">
+              <h5 className="text-xs font-display font-bold uppercase tracking-widest text-foreground mb-3">
                 Connect
               </h5>
               <nav
@@ -80,18 +80,18 @@ const Footer = () => {
 
             <a
               href="#page-top"
-              className="group inline-flex items-center gap-2 text-xs font-montserrat font-semibold tracking-wider text-muted-foreground hover:text-accent transition-colors pt-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
+              className="group inline-flex items-center gap-2 text-xs font-sans font-semibold tracking-wider text-muted-foreground hover:text-accent-ink transition-colors pt-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded"
             >
               Back to top
               <ArrowUp
-                className="w-4 h-4 group-hover:-translate-y-1 transition-transform duration-300 text-accent"
+                className="w-4 h-4 group-hover:-translate-y-1 transition-transform duration-300 text-accent-ink"
                 aria-hidden="true"
               />
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-montserrat text-muted-foreground">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs font-sans text-muted-foreground">
           <p>&copy; {currentYear} Steven Nguyen (@xosnos). All rights reserved.</p>
           <p className="text-foreground/80 font-medium">
             Designed &amp; built in the San Francisco Bay Area

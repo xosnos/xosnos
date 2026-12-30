@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Code, ExternalLink, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -17,7 +17,7 @@ interface ProjectsProps {
 }
 
 const modalButtonClasses =
-  'px-8 py-4 rounded-full font-montserrat font-bold uppercase text-sm tracking-widest transition-all duration-300 flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none';
+  'px-8 py-4 rounded-full font-display font-bold uppercase text-sm tracking-widest transition-all duration-200 ease-out flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 motion-reduce:transition-none';
 
 const Projects = ({ projects }: ProjectsProps) => {
   const [selectedItem, setSelectedItem] = useState<ProjectSummary | null>(null);
@@ -32,27 +32,23 @@ const Projects = ({ projects }: ProjectsProps) => {
   return (
     <section
       id="projects"
-      className="bg-background py-14 px-4 md:py-24 md:px-12 relative overflow-hidden"
+      className="bg-surface-tint border-t border-border/60 py-16 px-4 md:py-24 md:px-12 relative overflow-hidden"
     >
-      <div className="absolute top-[20%] right-0 w-[40%] h-[40%] bg-accent/5 rounded-full blur-[80px] md:blur-[120px] pointer-events-none" />
-
       <div className="max-w-7xl mx-auto relative z-10">
         <motion.div
           variants={fadeInUp}
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-16 md:gap-6"
+          className="relative flex flex-col md:flex-row md:items-end justify-between gap-4 border-t border-border/80 pt-6 mb-10 md:pt-8 md:mb-16 md:gap-6"
         >
-          <div className="space-y-3 md:space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent text-accent-foreground border border-accent text-xs font-montserrat font-extrabold uppercase tracking-widest shadow-[0_0_16px_-2px_rgba(112,203,255,0.45)]">
-              <Code className="w-4 h-4 text-accent-foreground" aria-hidden="true" />
-              Projects
-            </div>
-            <h2 className="text-4xl md:text-6xl font-montserrat font-extrabold tracking-tighter text-foreground text-balance">
-              Portfolio Highlights
-            </h2>
-          </div>
+          <span
+            aria-hidden="true"
+            className="absolute top-0 left-0 h-[3px] w-16 bg-accent"
+          />
+          <h2 className="text-4xl md:text-6xl font-display font-extrabold tracking-[-0.03em] text-foreground text-balance">
+            Portfolio <span className="text-accent-ink">Highlights</span>
+          </h2>
           <div className="max-w-md space-y-4">
             <p className="text-muted-foreground text-lg leading-relaxed text-pretty">
               Apps and tools I&apos;ve built over the years, from a simple Spotify
@@ -60,7 +56,7 @@ const Projects = ({ projects }: ProjectsProps) => {
             </p>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 text-sm font-montserrat font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
+              className="inline-flex items-center gap-2 text-sm font-display font-bold uppercase tracking-widest text-accent-ink hover:opacity-80 transition-opacity rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none"
             >
               View all projects
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -131,17 +127,12 @@ const Projects = ({ projects }: ProjectsProps) => {
               <div className="px-5 pb-10 md:px-16 md:pb-20">
                 <div className="flex flex-col gap-8 md:flex-row md:gap-12">
                   <div className="md:w-3/5 space-y-8 min-w-0">
-                    <div className="space-y-4">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-montserrat font-bold uppercase tracking-widest">
-                        Project Overview
-                      </div>
-                      <h2
-                        id={titleId}
-                        className="text-3xl font-montserrat font-extrabold tracking-tighter text-balance text-foreground md:text-5xl"
-                      >
-                        {selectedItem.title}
-                      </h2>
-                    </div>
+                    <h2
+                      id={titleId}
+                      className="text-3xl font-display font-extrabold tracking-[-0.03em] text-balance text-foreground md:text-5xl"
+                    >
+                      {selectedItem.title}
+                    </h2>
 
                     <p className="text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl">
                       {selectedItem.description}
@@ -176,7 +167,7 @@ const Projects = ({ projects }: ProjectsProps) => {
                           href={selectedItem.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`${modalButtonClasses} bg-accent text-accent-foreground hover:brightness-110 shadow-lg shadow-accent/20`}
+                          className={`${modalButtonClasses} bg-accent text-accent-foreground hover:brightness-105 shadow-sm hover:shadow-md`}
                         >
                           Launch App
                           <ExternalLink className="w-4 h-4" aria-hidden="true" />
